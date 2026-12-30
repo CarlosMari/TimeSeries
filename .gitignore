@@ -161,3 +161,9 @@ TimeSeries/
 /*.pkl
 !requirements.txt
 data/PARAM_RECOVERY_MATCHED.pkl
+
+# Noise-reference study: versioned metrics and figures; data are rebuilt from seeds
+!/results/noise_reference/
+data/controlled/*.npz
+# Old figures: the ones git already tracked stay tracked, the rest are local only
+archive/figures/

@@ -52,7 +52,7 @@ MODEL_PATH = REPO_ROOT / "model_ckpts" / "model_final_30_conditioned.pth"
 TEST_PATH = REPO_ROOT / "data" / "TEST_FINAL_PROCESSED.pkl"
 
 OUT_JSON = REPO_ROOT / "results" / "legacy" / "RESULTS_NOVELTY.json"
-OUT_FIG = REPO_ROOT / "final figures" / "fig_novelty_coverage.pdf"
+OUT_FIG = REPO_ROOT / "archive/figures/final figures" / "fig_novelty_coverage.pdf"
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 N_SAMPLES = 2000   # per group (real and generated)

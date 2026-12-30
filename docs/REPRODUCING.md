@@ -25,9 +25,8 @@ and W&B disabled, use:
 TimeSeries/bin/python scripts/run_cpu_checks.py
 ```
 
-**The GPU is currently reserved for urgent work.** Do not run the historical
-evaluation/training commands below during this CPU-only phase. They are reference
-instructions for later, not scheduled work. See
+The current study has its own commands under "Current study" below. The historical
+evaluation/training commands are reference instructions, not scheduled work. See
 [the corrected implementation note](CORRECTED_SCALE_CONTRACT.md) for what is tested
 and what remains unresolved.
 
@@ -112,11 +111,26 @@ or kill matching processes, and `scripts/autoqueue.sh` assumes writable storage 
 their training commands predate the new required scale flags and are not an
 approved corrected-training launcher. Do not add overrides just to make them run.
 
+## Current study: noise-reference paper
+
+```bash
+PY=TimeSeries/bin/python
+$PY analysis/noise_reference/build_dataset.py      # CPU, about 6 min on 24 workers
+$PY analysis/noise_reference/reference_checks.py   # CPU, under 1 min
+$PY analysis/noise_reference/legacy_models.py      # CPU, needs the historical checkpoints
+$PY analysis/simulator_control_baseline.py         # CPU, needs the local pilot run
+analysis/noise_reference/run_training.sh           # GPU, nine runs, one at a time
+$PY analysis/noise_reference/evaluate.py           # CPU, after training
+```
+
+The dataset file is not in git; it is rebuilt from fixed seeds. The builder and trainer
+refuse to overwrite existing files, and the training queue skips finished runs.
+
 ## Historical analyses and figures
 
 Many `analysis/` commands use hardcoded output paths and overwrite
 `results/legacy/RESULTS*.json`, Markdown summaries in that directory, or files in
-`final figures/`. Active consumers and shell queues were updated when the results
+`archive/figures/final figures/`. Active consumers and shell queues were updated when the results
 moved; root-level `RESULTS*` paths are no longer supported. The historical figure
 plotter is not a curated final-paper build and does not establish scientific
 validity. Do not regenerate figures as an installation check.

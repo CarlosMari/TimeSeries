@@ -7,11 +7,11 @@ Inputs:
     comparison if needed)
 
 Outputs:
-  - final figures/fig_comparative_table.{pdf,png}    — 7-row × N-metric heatmap
-  - final figures/fig_rqa_ladder.{pdf,png}           — RQA distributions, real
+  - archive/figures/final figures/fig_comparative_table.{pdf,png}    — 7-row × N-metric heatmap
+  - archive/figures/final figures/fig_rqa_ladder.{pdf,png}           — RQA distributions, real
                                                        vs each model
-  - final figures/fig_lyapunov_distributions.{pdf,png} — λ₁ histograms
-  - final figures/fig_recon_vs_chaos.{pdf,png}        — scatter: recon-R² vs
+  - archive/figures/final figures/fig_lyapunov_distributions.{pdf,png} — λ₁ histograms
+  - archive/figures/final figures/fig_recon_vs_chaos.{pdf,png}        — scatter: recon-R² vs
                                                        chaos-distance per model
                                                        (the headline plot)
 
@@ -272,7 +272,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", default=str(
         REPO_ROOT / "results" / "legacy" / "RESULTS_COMPARATIVE.json"))
-    ap.add_argument("--out-dir", default="final figures")
+    ap.add_argument("--out-dir", default="archive/figures/final figures")
     args = ap.parse_args()
 
     p = Path(args.results)

@@ -1,0 +1,93 @@
+{
+ "tolerance_IQR": 0.15,
+ "bank": 254,
+ "online_budget_per_trial": 64,
+ "repetitions": 3,
+ "rejection": {
+  "draws": 20000,
+  "hits_per_target": [
+   72,
+   130,
+   139,
+   61,
+   97,
+   88,
+   38,
+   25,
+   16
+  ],
+  "cpu_seconds_per_hit": [
+   2.0791004567361115,
+   1.1515017914230772,
+   1.0769441214748203,
+   2.4540202112295084,
+   1.5432498235567014,
+   1.7010821918750003,
+   3.93934823381579,
+   5.987809315400001,
+   9.355952055312502
+  ]
+ },
+ "local_search": [
+  {
+   "jitter": 0.02,
+   "trials_attained": 27,
+   "trials": 27,
+   "median_error": 0.011281133640924788,
+   "accepted_of_192": [
+    108,
+    126,
+    133,
+    149,
+    99,
+    102,
+    93,
+    111,
+    62
+   ],
+   "cpu_ms_per_accepted": 4.7880323255340524
+  },
+  {
+   "jitter": 0.05,
+   "trials_attained": 27,
+   "trials": 27,
+   "median_error": 0.019224807001940784,
+   "accepted_of_192": [
+    61,
+    65,
+    72,
+    58,
+    56,
+    60,
+    40,
+    35,
+    24
+   ],
+   "cpu_ms_per_accepted": 9.415009919320578
+  },
+  {
+   "jitter": 0.1,
+   "trials_attained": 27,
+   "trials": 27,
+   "median_error": 0.024408389002575463,
+   "accepted_of_192": [
+    25,
+    22,
+    35,
+    21,
+    20,
+    21,
+    14,
+    10,
+    13
+   ],
+   "cpu_ms_per_accepted": 20.37483699999983
+  }
+ ],
+ "vae_pilot": {
+  "trials_attained": 27,
+  "trials": 27,
+  "median_error": 0.013628986029944596,
+  "cpu_ms_per_accepted_excluding_training": 3.1824283484203835
+ }
+}

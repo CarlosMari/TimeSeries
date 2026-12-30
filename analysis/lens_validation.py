@@ -22,7 +22,7 @@ For each perturbation we measure:
   - RQA KS p-values (5 measures)
   - Lyapunov KS p-value
 
-Output: results/legacy/RESULTS_LENS_VALIDATION.json + final figures/fig_lens_validation.pdf.
+Output: results/legacy/RESULTS_LENS_VALIDATION.json + archive/figures/final figures/fig_lens_validation.pdf.
 """
 
 from __future__ import annotations
@@ -48,7 +48,7 @@ from analysis.evaluate_all_models import (  # noqa: E402
 
 REAL_PATH = REPO_ROOT / "data" / "TEST_FINAL_NOSORT.pkl"
 OUT_JSON = REPO_ROOT / "results" / "legacy" / "RESULTS_LENS_VALIDATION.json"
-OUT_FIG = REPO_ROOT / "final figures" / "fig_lens_validation.pdf"
+OUT_FIG = REPO_ROOT / "archive/figures/final figures" / "fig_lens_validation.pdf"
 
 N = 200
 RNG = np.random.default_rng(2026_05_15)

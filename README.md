@@ -4,22 +4,16 @@ Research code for reconstructing and generating 7-species, 65-step ecological
 trajectories. The repository contains LSTM, latent-ODE, Transformer, and KAN VAE
 variants, an experimental GLV-regression baseline, and distributional diagnostics.
 
-**Status: scientific audit and repository cleanup, October 2026.** Existing
-results are research artifacts, not a validated final benchmark. The no-sort
-scale head, compound OOD shift, observation-noise comparisons, and interpretation
-of short-window divergence estimates need resolution before publication claims.
-Cleanup does not change model behavior or certify old results.
-
-**CPU-only follow-up:** the selected models now have an explicit corrected
-seven-species scale contract, checkpoint guards, and a matched-simulator foundation.
-These are tested implementations, **not retrained results**. See
-[docs/CORRECTED_SCALE_CONTRACT.md](docs/CORRECTED_SCALE_CONTRACT.md).
-The GPU is reserved for other work; no training is scheduled.
+**Status, December 2026.** The project is now one short paper: judging a generative
+model against *noisy* reference trajectories can make a generator of clean dynamics
+look broken. Evidence and limits are in [docs/NOISE_REFERENCE.md](docs/NOISE_REFERENCE.md).
+Older results under `results/legacy/` are historical, not a validated benchmark.
 
 ## Start here
 
 - [PROJECT.md](PROJECT.md): current scope and evidence status.
-- [PLAN.md](PLAN.md): bounded next steps and publication decision gate.
+- [PLAN.md](PLAN.md): what is left before submission.
+- [docs/NOISE_REFERENCE.md](docs/NOISE_REFERENCE.md): the current study.
 - [docs/SCIENTIFIC_AUDIT.md](docs/SCIENTIFIC_AUDIT.md): concrete scientific blockers.
 - [docs/LATENT_CONTROL_PILOT.md](docs/LATENT_CONTROL_PILOT.md): CPU-only retry of the
   original controlled-generation objective, with results and limitations.
@@ -60,15 +54,16 @@ can suggest provenance but cannot prove it.
 | `train_*.py` | Existing training entry points; CUDA required by current configuration |
 | `src/models/`, `src/utils/` | Model implementations and shared configuration |
 | `data_generation/` | Simulator and preprocessing; ID/OOD differences remain under audit |
-| `analysis/` | Existing evaluation and comparative figure code |
+| `analysis/noise_reference/` | **Current study**: dataset, training, controls, evaluation |
+| `analysis/` (other files) | Earlier evaluation and figure code |
 | `scripts/` | Maintenance tools and historical training queues |
 | `configs/` | Proposed controlled-study contract; not an executable training schedule |
 | `tests/` | Lightweight automated tests plus separately named legacy checks |
 | `results/` | Artifact catalog and result-family documentation |
+| `results/noise_reference/` | **Current study** metrics |
 | `results/legacy/` | Historical metrics and generated summaries; active legacy scripts use these paths |
 | `data/`, `model_ckpts/` | Local datasets and checkpoints; not supplied by a clean clone |
-| `final figures/`, other figure directories | Preserved historical outputs, not a curated final paper |
-| `archive/` | Preserved historical documentation, exploratory scripts, and paper fragments |
+| `archive/` | Preserved historical documentation, exploratory scripts, notebooks, all earlier figures, and paper fragments |
 
 New corrected experiments should use a unique `results/runs/<run-id>/` directory
 with configuration and provenance, not overwrite legacy metrics.

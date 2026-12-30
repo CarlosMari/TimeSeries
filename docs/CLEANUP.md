@@ -82,3 +82,14 @@ The first cleanup was committed and pushed with user authorization. Result-path
 migration is a separate follow-up. Neither phase deletes large data, converts
 checkpoints, launches training, or recomputes scientific metrics. Selecting final
 publication evidence remains separate from organizing the legacy results.
+
+## December 2026: one home for old figures
+
+Thirteen figure and image folders at the repository root (`final figures/`,
+`Figures Model 50/`, `figures/`, `paper_figures/`, `reunion/`, `filters/`, `data_checker/`,
+`generation_comparison/`, `sota_analysis*/`, `deep_analysis*/`, `outputs/`) moved to
+`archive/figures/` under their original names. MD5 sums of all 339 files matched before
+and after. Notebooks moved to `archive/notebooks/`, and `logs_baseline_training.log` to
+`logs/`. Nothing was deleted. Older scripts now write to the new figure locations;
+sources under `archive/scripts/` are unchanged and still name the old ones. Folders that
+git ignored before the move are still ignored.

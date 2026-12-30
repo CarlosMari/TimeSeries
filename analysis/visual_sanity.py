@@ -99,7 +99,7 @@ def main():
     fig.suptitle("Visual sanity: real (top row) + 1 generation per architecture (subsequent rows)",
                  fontweight="bold", y=0.995)
     fig.tight_layout()
-    out = REPO_ROOT / "final figures" / "fig_visual_sanity_seed42.pdf"
+    out = REPO_ROOT / "archive/figures/final figures" / "fig_visual_sanity_seed42.pdf"
     fig.savefig(out, dpi=200)
     fig.savefig(out.with_suffix(".png"), dpi=150)
     plt.close(fig)

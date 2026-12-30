@@ -1,0 +1,41 @@
+{
+  "config": {
+    "species": 7,
+    "tmax": 20.0,
+    "n_points": 65,
+    "r_scale": 2.0,
+    "diagonal_scale": 2.0,
+    "offdiag_mean": 0.0,
+    "offdiag_std": 1.0,
+    "x0_scale": 0.1,
+    "solver_rtol": 1e-06,
+    "solver_atol": 1e-09,
+    "solver_max_step": 0.5,
+    "observation_lognormal_sigma": 0.01,
+    "max_parameter_attempts": 500,
+    "max_rhs_evaluations": 100000,
+    "selection": "clean",
+    "max_abundance": 3.0,
+    "min_species_peak": 0.1,
+    "min_overshoot_species": 3,
+    "overshoot_factor": 1.2,
+    "steady_state_points": 10
+  },
+  "first_seed": 20000000,
+  "draws": 780000,
+  "outcomes": {
+    "selection_overshoot": 90888,
+    "selection_max_abundance": 497300,
+    "accepted": 121311,
+    "parameter_attempts_exhausted": 6969,
+    "selection_min_species_peak": 53376,
+    "solver_failed": 6297,
+    "trajectory_negative": 3305,
+    "rhs_evaluation_limit": 554
+  },
+  "splits": {
+    "train": 97254,
+    "test": 11977,
+    "validation": 12080
+  }
+}

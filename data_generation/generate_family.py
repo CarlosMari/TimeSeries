@@ -72,7 +72,7 @@ def generate_data(num_curves, seed, name='TRAIN'):
             axs[i].plot(A[i][z])
         axs[i].axis("off")
 
-    plt.savefig(f'./generation_comparison/{name}.png')
+    plt.savefig(f'./archive/figures/generation_comparison/{name}.png')
     print(f'Generated data {sols.shape}')
     # Save the filtered data
     with open(f'./data/{name}.pkl', 'wb') as output:

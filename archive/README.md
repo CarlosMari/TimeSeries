@@ -11,6 +11,8 @@ refer to their original repository-root location.
 | `docs/` | Previous root guides, result interpretations, and May 2026 project/plan snapshots |
 | `docs/notes/` | Earlier notes formerly under `docs/`, including obsolete agent guidance |
 | `scripts/` | Root exploratory analysis and figure scripts, plus historical shell wrappers |
+| `figures/` | Every earlier figure and image folder, moved intact in December 2026 |
+| `notebooks/` | Exploratory notebooks from `notebooks/` and `data_generation/` |
 | `paper/` | Historical LaTeX figure/caption sources and manuscript fragments |
 | `environment/` | Original broad requirements snapshot, not the supported installer |
 

@@ -1,0 +1,68 @@
+# Noise-reference study: record of evidence
+
+**Claim under test.** When a generative model is judged against *noisy* reference
+trajectories, recurrence statistics can fail a model for not reproducing observation
+noise, and this can be misread as a failure to learn the dynamics.
+
+Code: `analysis/noise_reference/`. Results: `results/noise_reference/`.
+Data: 780,000 seeded draws from `data_generation/controlled_glv.py`, 121,311 accepted
+(97,254 train / 12,080 validation / 11,977 test, split by system). Clean trajectories
+are stored; noise is applied afterwards, so every noise level sees the same systems.
+
+## Finished: controls that involve no model (`reference_checks.json`)
+
+DET of the same clean systems (default RQA settings) against noise level:
+
+| Noise | 0 | 0.1% | 0.2% | 0.5% | 1% | 2% | 5% | 10% |
+|---|---|---|---|---|---|---|---|---|
+| DET | 0.987 | 0.863 | 0.807 | 0.701 | 0.614 | 0.516 | 0.381 | 0.294 |
+
+The drop appears in all nine RQA settings tested, but its size depends on them: with
+embedding delay 1 it is only 0.970 to 0.872 at 1% noise.
+
+KS distance on DET, 2,000 trajectories per group (0 = same distribution):
+
+| Generator | vs clean | vs 1%-noise reference |
+|---|---|---|
+| Perfect clean simulator | 0.02 | **0.88** |
+| Perfect simulator + 1% noise | 0.87 | 0.03 |
+| Wrong: species mixed from different systems | 0.30 | **0.84** |
+| Wrong: five times too much noise | 0.98 | **0.38** |
+| Wrong: over-smoothed curves | **0.02** | 0.88 |
+
+Two readings, both needed:
+
+1. A noisy reference ranks two wrong generators above a perfect clean one.
+2. A clean reference does not make DET sufficient: it cannot see over-smoothing.
+   **Matching clean DET is not evidence that a model learned the dynamics.** That
+   needs a check of the equations, such as the GLV refit and re-simulation used here
+   (re-simulation within 0.02: clean 99.5%, over-smoothed 64%, mixed species 23%).
+
+The GLV residual alone is also insufficient: an untrained model with nearly flat
+output has a small residual. Read it with re-simulation, roughness and distributions.
+
+## Finished: 17 historical checkpoints (`legacy_models.json`)
+
+All six architectures have DET 0.985-0.990; clean GLV has 0.987. KS is 0.04-0.13
+against clean and 0.87-0.92 against 1% noise. The species-0 scale bug does not drive
+this: on unit-peak curves, where that head has no effect, KS is 0.04-0.11 and
+0.84-0.91. The May 2026 "smoothness attractor" is therefore not a demonstrated
+defect, and M8 is not a demonstrated cure. By reading 2, DET does not clear them either.
+
+## Running: corrected models at three noise levels
+
+Nine `species_v2` LSTM-VAEs: training noise 0, 1%, 5%, three seeds each, same systems,
+architecture and schedule (`run_training.sh`). `evaluate.py` writes `models.json`.
+What would count against the claim, fixed before seeing any trained result:
+
+- DET of the decoder mean tracks training noise instead of staying near clean; or
+- noise transfer (share of each noise realization that is reproduced) is far from 0; or
+- GLV refit and re-simulation are no better than for over-smoothed curves. The
+  supported statement is then "noise-free but not dynamically faithful".
+
+## Limits
+
+One system family, 65 points, simulated data, one noise law. Adding the simulator's
+own noise to model output is an oracle diagnostic, not a learned result. That noise
+affects RQA is established (Thiel et al. 2002); the contribution is the consequence
+for judging generative models. No systematic literature review has been done.

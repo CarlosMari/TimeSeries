@@ -1,5 +1,8 @@
 # Corrected scale contract: CPU implementation, not retrained evidence
 
+> **December 2026:** the GPU hold described below has ended. The first corrected
+> models are being trained; see [NOISE_REFERENCE.md](NOISE_REFERENCE.md).
+
 The scale-correctness implementation is available for LSTM-VAE, Transformer-VAE,
 and the LSTM learned-variance variant. **No corrected model has been trained or
 evaluated on the research datasets.** Existing results remain historical.

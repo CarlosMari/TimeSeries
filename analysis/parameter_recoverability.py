@@ -29,7 +29,7 @@ Writes:
   data/PARAM_RECOVERY_MATCHED.pkl  -- the matched dataset (trajectories +
                                        params + processed copies)
   results/legacy/RESULTS_PARAM_RECOVERY.json -- recoverability metrics
-  final figures/fig_param_recoverability.{pdf,png}
+  archive/figures/final figures/fig_param_recoverability.{pdf,png}
 
 The generation step is deterministic from the SEED constant; re-running this
 script reproduces the same dataset.
@@ -69,7 +69,7 @@ SEQ_LEN = 65
 
 OUT_DATA = REPO_ROOT / "data" / "PARAM_RECOVERY_MATCHED.pkl"
 OUT_JSON = REPO_ROOT / "results" / "legacy" / "RESULTS_PARAM_RECOVERY.json"
-OUT_FIG = REPO_ROOT / "final figures" / "fig_param_recoverability.pdf"
+OUT_FIG = REPO_ROOT / "archive/figures/final figures" / "fig_param_recoverability.pdf"
 
 MODEL_PATH = REPO_ROOT / "model_ckpts" / "model_final_30_conditioned.pth"
 MODEL_CONFIG = {

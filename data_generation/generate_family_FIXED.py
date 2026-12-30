@@ -275,8 +275,8 @@ def generate_data(num_curves, seed, name='TRAIN', resume=True):
     plt.tight_layout()
 
     # Ensure output directory exists
-    Path('./generation_comparison').mkdir(exist_ok=True)
-    plt.savefig(f'./generation_comparison/{name}_FIXED.png', dpi=150)
+    Path('./archive/figures/generation_comparison').mkdir(exist_ok=True)
+    plt.savefig(f'./archive/figures/generation_comparison/{name}_FIXED.png', dpi=150)
     plt.close()
 
     print(f'\nGenerated data shape: {sols.shape}')

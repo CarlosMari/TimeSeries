@@ -1,5 +1,9 @@
 # Latent-control CPU pilot: promising, not physical validation
 
+> **December 2026 follow-up.** The missing simulator baseline has been run
+> (`analysis/simulator_control_baseline.py`). The simulator with the same local search
+> also reaches 27/27 targets at similar cost, so this is not the paper's main claim.
+
 ## Question
 
 Can the existing model generate trajectories with requested overshoot and late-time

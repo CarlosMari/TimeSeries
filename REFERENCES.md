@@ -6,6 +6,8 @@
 > or a decoder "cure" are not current conclusions; see
 > [docs/SCIENTIFIC_AUDIT.md](docs/SCIENTIFIC_AUDIT.md).
 
+**Current paper (December 2026):** see [docs/NOISE_REFERENCE.md](docs/NOISE_REFERENCE.md). Sections on dropped models and on controlled generation are kept only as history.
+
 Living document. Each entry: bibtex-able key, full reference, **what we cite it for** in the paper. Sections track the paper structure under the 2026-05-15 pivot (`docs/superpowers/specs/2026-05-15-comparative-evaluation-design.md`).
 
 ---
@@ -86,6 +88,8 @@ Living document. Each entry: bibtex-able key, full reference, **what we cite it 
 - **Zbilut & Webber 1992** — Zbilut, J.P., Webber, C.L. Jr. "Embeddings and delays as derived from quantification of recurrence plots." *Phys. Lett. A* 171(3-4):199–203 (1992). — RQA introduced.
 - **Marwan et al. 2007** — Marwan, N., Romano, M.C., Thiel, M., Kurths, J. "Recurrence plots for the analysis of complex systems." *Physics Reports* 438(5-6):237–329 (2007). — **the canonical RQA review; cite for DET, L_max, LAM, TT definitions.**
 - **Marwan 2011** — Marwan, N. "How to avoid potential pitfalls in recurrence plot based data analysis." *Int. J. Bifurcation and Chaos* 21(4):1003–1017 (2011). — supports our choice of fixed recurrence rate ε per trajectory.
+
+- **Thiel et al. 2002** — Thiel, M., Romano, M.C., Kurths, J., Meucci, R., Allaria, E., Arecchi, F.T. "Influence of observational noise on the recurrence quantification analysis." *Physica D* 171(3):138–152 (2002). doi:10.1016/S0167-2789(02)00586-9. — **closest prior work for the current paper**: RQA is sensitive to observational noise. Citation record and abstract seen 2026-12-30; full text still to be read.
 
 ### Lens 3 — Largest Lyapunov exponent
 - **Rosenstein et al. 1993** — Rosenstein, M.T., Collins, J.J., De Luca, C.J. "A practical method for calculating largest Lyapunov exponents from small data sets." *Physica D* 65(1-2):117–134 (1993). — **the Rosenstein algorithm we implement.**

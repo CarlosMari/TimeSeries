@@ -11,7 +11,7 @@ generated with closes the protocol-detected gap to non-significance.
 
 Output:
   - results/legacy/RESULTS_NOISE_SWEEP.json : per-model, per-σ, per-distribution KS p-values
-  - final figures/fig_noise_sweep.{pdf,png} : the headline figure
+  - archive/figures/final figures/fig_noise_sweep.{pdf,png} : the headline figure
 """
 
 from __future__ import annotations
@@ -46,7 +46,7 @@ SIGMA_SWEEP = [0.0, 0.005, 0.01, 0.02, 0.05]
 # We pull whatever ckpts exist on disk at run time.
 
 OUT_JSON = REPO_ROOT / "results" / "legacy" / "RESULTS_NOISE_SWEEP.json"
-OUT_FIG = REPO_ROOT / "final figures" / "fig_noise_sweep.pdf"
+OUT_FIG = REPO_ROOT / "archive/figures/final figures" / "fig_noise_sweep.pdf"
 
 
 def add_lognormal_noise(X, sigma, rng):

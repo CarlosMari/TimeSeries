@@ -133,5 +133,5 @@ if __name__ == '__main__':
     plt.ylabel('Rescaled Abundance', fontsize=12)
     plt.legend()
     plt.grid(True, linestyle='--', alpha=0.6)
-    plt.savefig('./data_checker/worst_family.png')
+    plt.savefig('./archive/figures/data_checker/worst_family.png')
     plt.show()

@@ -1,4 +1,7 @@
-# Results index — no designated final experiment
+# Results index
+
+**Current study:** `noise_reference/`, described in
+[docs/NOISE_REFERENCE.md](../docs/NOISE_REFERENCE.md). Everything below is historical.
 
 All 40 existing `RESULTS*.json` files and both generated Markdown summaries are
 grouped under [`legacy/`](legacy/README.md). The relocation preserves their exact
