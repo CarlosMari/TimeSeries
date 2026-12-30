@@ -4,12 +4,14 @@ Penalized fit by gradient descent through the simulated 48 h, starting from and 
 typical values. All splits are fitted at once. The penalty is chosen on the dev half only,
 which favors this baseline.
 """
-import sys, time
+import json, sys, time
+from pathlib import Path
 import numpy as np
 import torch
 from real import load, r2, splits
 
 S = 25
+OUT = Path(__file__).resolve().parents[2] / "results/community_icl"
 
 
 def run(lr_, lk, c, x0, on, steps=64, hours=48.):
@@ -53,9 +55,11 @@ if __name__ == "__main__":
     torch.set_num_threads(4)
     Pm, Ym, P, Y = load("dev"); sizes = (0, 10, 25, 50, 100, 200)
     for lam in [float(v) for v in sys.argv[4:]]:
-        res, t0 = {}, time.time()
+        res, full, t0 = {}, {}, time.time()
         for n in sizes:
             sp = list(splits(len(P), n, reps))
             h = fit([(np.concatenate([Pm, P[t]]), np.concatenate([Ym, Y[t]]), P[q]) for t, q in sp], lam, iters, dev)
-            res[n] = round(float(np.mean([r2(h[b][:len(q)], Y[q], P[q]) for b, (t, q) in enumerate(sp)])), 3)
+            each = [float(r2(h[b][:len(q)], Y[q], P[q])) for b, (t, q) in enumerate(sp)]
+            res[n] = round(float(np.mean(each)), 3); full[n] = each
         print(f"gLV fit, penalty {lam:g}:", res, f"{time.time() - t0:.0f} s", flush=True)
+        OUT.mkdir(parents=True, exist_ok=True); (OUT / f"glv_dev_penalty{lam:g}.json").write_text(json.dumps(full))

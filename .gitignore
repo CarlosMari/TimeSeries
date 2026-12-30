@@ -171,3 +171,5 @@ archive/figures/
 # Paper build products
 paper/*.pdf
 paper/*.out
+
+!/results/community_icl/

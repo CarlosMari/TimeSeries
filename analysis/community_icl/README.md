@@ -21,6 +21,18 @@ until the model and baselines are final.** The replicate agreement in the relate
 
 The gLV fit is the method to beat. Penalties 0.1-30 were tried on the same dev splits.
 
+**First win on dev** (`compare.py proto1`, step 6532 of a 40-minute run, same 8 splits, gLV penalty
+picked per size on these same splits, which favors gLV):
+
+| Tested communities | 0 | 10 | 25 | 50 | 100 | 200 |
+|---|---|---|---|---|---|---|
+| In-context model | 0.40 | 0.67 | 0.73 | 0.75 | 0.77 | 0.78 |
+| gLV fit | -0.13 | 0.59 | 0.69 | 0.73 | 0.76 | 0.78 |
+| Splits won | 8/8 | 8/8 | 8/8 | 8/8 | 7/8 | 3/8 |
+
+Splits overlap, so 8/8 is not eight independent wins. The gLV fit is our own implementation with
+one start per fit. The test half is unopened.
+
 **Still missing.** A fully trained model; the published LSTM as a baseline; reading
 "A foundation model for microbial growth dynamics" (bioRxiv 2025.12.01.691707), a possible overlap.
 

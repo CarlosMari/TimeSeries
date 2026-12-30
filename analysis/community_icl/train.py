@@ -1,7 +1,7 @@
 """Train on simulated ecosystems only. Survives crashes and heat:
 
 - state is written every 5 minutes; rerunning the same command resumes it;
-- a small sleep per step is adjusted to hold --target degrees C, with a full pause above --hot. The GPU fell off the bus
+- the card throttles itself; training pauses fully above --hot (--target adds per-step sleeps, off by default). The GPU fell off the bus
   (Xid 79) on 2026-12-30 after hours at 85-87 C. Sleeping does not count as training time.
 """
 import argparse, math, os, subprocess, time
@@ -14,7 +14,7 @@ from real import evaluate, r2
 
 ap = argparse.ArgumentParser(); ap.add_argument("--minutes", type=float, default=30); ap.add_argument("--name", default="proto")
 ap.add_argument("--d", type=int, default=128); ap.add_argument("--layers", type=int, default=6); ap.add_argument("--batch", type=int, default=12)
-ap.add_argument("--target", type=int, default=79); ap.add_argument("--hot", type=int, default=86); ap.add_argument("--cool", type=int, default=72); a = ap.parse_args()
+ap.add_argument("--target", type=int, default=999); ap.add_argument("--hot", type=int, default=88); ap.add_argument("--cool", type=int, default=78); a = ap.parse_args()
 torch.manual_seed(0); torch.set_float32_matmul_precision("high")
 net, ema = Net(a.d, a.layers).cuda(), Net(a.d, a.layers).cuda(); ema.load_state_dict(net.state_dict())
 opt = torch.optim.AdamW(net.parameters(), lr=3e-4, weight_decay=.01)
