@@ -22,7 +22,7 @@ Numbers, controls and limits: [docs/NOISE_REFERENCE.md](docs/NOISE_REFERENCE.md)
 | Model-free controls and RQA-setting sweep | Done |
 | Rescoring of 17 historical checkpoints | Done |
 | Corrected LSTM-VAEs at 0, 1%, 5% training noise (9 runs) | Training; the first finished run fails the GLV check |
-| Literature review | First pass; Thiel et al. 2002 still to be read in full |
+| Literature review | First pass; Thiel et al. 2002 read, its remedy tested |
 
 ## Superseded claims: do not reuse
 

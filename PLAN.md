@@ -7,7 +7,7 @@ Previous plan: [archive/docs/PLAN_2026-10.md](archive/docs/PLAN_2026-10.md).
 - [ ] Nine training runs, evaluation and figure 3 (running unattended).
 - [ ] Fill the trained-model TODOs in the draft, using the criteria fixed in
       [docs/NOISE_REFERENCE.md](docs/NOISE_REFERENCE.md).
-- [ ] Read Thiel et al. 2002 (library access) and check the novelty sentence.
+- [x] Read Thiel et al. 2002 and test its threshold remedy (`threshold_check.py`).
 - [ ] Carlos and advisors: read the draft; decide authors, affiliation, venue.
 - [ ] License, repository link, submission format.
 

@@ -18,7 +18,9 @@ samples with those of reference data. Reference data usually contain measurement
 while many models output smooth, noise-free curves. We test what this mismatch does to the
 verdict, using simulated Lotka--Volterra communities for which the clean truth is known.
 With 1\% noise in the reference, recurrence determinism (DET) ranks a perfect noise-free
-simulator below two deliberately wrong generators. The same mismatch accounts for an
+simulator below two deliberately wrong generators. A known remedy, a recurrence threshold of
+five noise standard deviations, largely restores mean DET but still ranks one wrong generator
+above the perfect one. The same mismatch accounts for an
 apparent defect that we had seen in 17 trained variational autoencoders. A clean reference
 removes this error but not the problem: over-smoothed curves then score as well as the
 perfect simulator, although only 64\% of them are consistent with the governing equations,
@@ -32,8 +34,11 @@ marginal distributions. Recurrence quantification analysis (RQA)~\cite{marwan200
 to check this: its determinism measure, DET, is the share of recurrent points that lie on
 diagonal lines, and is compared between generated and reference trajectories.
 
-RQA is known to be sensitive to observation noise~\cite{thiel2002}. We ask what follows for
-model evaluation. A variational autoencoder (VAE)~\cite{kingma2014} that outputs its decoder
+Observation noise is known to bias RQA. Thiel et al.~\cite{thiel2002} derived how it breaks
+diagonal lines, showed that DET can fall severalfold, and proposed a threshold of at least five
+noise standard deviations, which brings DET close to its noise-free value in their examples. They
+studied the estimation of DET for a given series. We ask what follows when DET is used to compare
+models, and whether their threshold is enough. A variational autoencoder (VAE)~\cite{kingma2014} that outputs its decoder
 mean produces curves without observation noise. If the reference is noisy, a difference in DET
 may reflect the missing noise and not wrong dynamics.
 
@@ -41,8 +46,8 @@ Related work has noted parts of this problem. A reconstruction can be judged mor
 the original system when the target trials are atypical~\cite{capobianco2026}, and some studies
 train on noisy data but evaluate on noise-free data~\cite{ko2026}. We contribute (i) a
 controlled measurement of how observation noise misranks generators under DET, (ii) a case in
-which it explains an apparent defect shared by six architectures, and (iii) evidence that a
-clean reference alone is not enough.
+which it explains an apparent defect shared by six architectures, and (iii) evidence that neither
+the five-standard-deviation threshold nor a clean reference is enough on its own.
 
 \section{Methods}
 \paragraph{Data.} We simulate seven-species generalized Lotka--Volterra systems,
@@ -58,6 +63,8 @@ therefore uses the same systems.
 
 \paragraph{Statistics.} DET is computed on the species mean with embedding dimension 3, delay 2,
 minimum line length 2 and a threshold chosen per trajectory for a recurrence rate of 0.1. We
+also test thresholds of 5 and 10 standard deviations of the noise in the species mean, computed
+per trajectory for 1\% noise and applied alike to clean and noisy curves. We
 compare DET distributions by the Kolmogorov--Smirnov (KS) distance. To test the dynamics
 directly, we fit $r$, $A$ and the initial state to each trajectory by least squares on the
 integrated equations, simulate the fitted system, and count the trajectory as
@@ -94,6 +101,26 @@ perfect clean simulator has a KS distance of 0.88 (Figure~\ref{fig:gen}). Mixed-
 (0.84) and the simulator with five times too much noise (0.38) both score better, although
 both are wrong. With matched noise, the perfect simulator scores 0.03.
 
+\paragraph{The known remedy helps but does not restore the ranking.} Our default threshold is below
+five noise standard deviations in 76\% of the noisy reference trajectories. Raising it to five
+lifts their mean DET from 0.60 to 0.89, against 0.99 for clean data, and the simulator with 5\%
+noise is now correctly rejected (Table~\ref{tab:eps}). But mixed-species families still score better
+than the perfect clean simulator (0.57 against 0.73), and also at ten standard deviations (0.24
+against 0.44). Matching the noise works at every threshold.
+
+\begin{table}[t]\centering
+\caption{KS distance on DET from the 1\%-noise reference under three threshold rules. SD:
+standard deviation of the noise in the analyzed signal.}
+\label{tab:eps}
+\begin{tabular}{lccc}\toprule
+Generator & Recurrence rate 0.1 & 5 SD & 10 SD\\\midrule
+Perfect, clean & 0.88 & 0.73 & 0.44\\
+Perfect, 1\% noise (matched) & 0.03 & 0.02 & 0.03\\
+Wrong: mixed species & 0.84 & 0.57 & 0.24\\
+Wrong: 5\% noise & 0.38 & 0.98 & 0.99\\
+Wrong: over-smoothed & 0.88 & 0.73 & 0.46\\\bottomrule
+\end{tabular}\end{table}
+
 \paragraph{A clean reference hides over-smoothing.} Against the clean reference, the perfect
 simulator and the over-smoothed curves both score 0.02. The equation check separates them: 99\%
 and 64\% are consistent. It also flags the mixed-species families (23\%).
@@ -117,12 +144,15 @@ advance.}
 \section{Discussion}
 A DET gap between smooth samples and noisy data does not show that a model has the wrong dynamics,
 and a DET match with clean data does not show that it has the right ones. We suggest three steps:
-(1) give samples and reference the same noise, or use a clean reference where one exists;
+(1) give samples and reference the same noise, or use a clean reference where one exists, and do
+not rely on a larger recurrence threshold alone;
 (2) include a perfect and a deliberately wrong generator as controls; and
 (3) test the governing equations, or another property that smoothing changes, separately.
 
 \paragraph{Limitations.} We study one family of systems, short simulated series and one noise
-law. Matching noise requires knowing or estimating it, which is harder for real data. The equation
+law. Our series are far shorter than the 3{,}000--5{,}000 points used in~\cite{thiel2002}, and
+many settle near an equilibrium, where small noise dominates distances; the threshold may do better
+on long series. Matching noise requires knowing or estimating it, which is harder for real data. The equation
 check needs a known model form, and it also degrades with noise: only 20\% of correct
 trajectories pass it at 5\% noise.
 

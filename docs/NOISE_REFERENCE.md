@@ -32,7 +32,8 @@ KS distance on DET, 2,000 trajectories per group (0 = same distribution):
 
 Two readings, both needed:
 
-1. A noisy reference ranks two wrong generators above a perfect clean one.
+1. A noisy reference ranks two wrong generators above a perfect clean one (one of them
+   with the 5 SD threshold; see prior work below).
 2. A clean reference does not make DET sufficient: it cannot see over-smoothing.
    **Matching clean DET is not evidence that a model learned the dynamics.** That
    needs a check of the equations, such as the GLV refit and re-simulation used here
@@ -73,7 +74,12 @@ criteria are not triggered but the third is: "noise-free but not dynamically fai
   trials, not observation noise, so we cannot claim that general effect as new.
 - Ko et al. 2026 (arXiv:2605.14405) train on noisy data and deliberately evaluate on the
   noiseless test set. Using a clean reference is existing good practice, not our idea.
-- Thiel et al. 2002: noise affects RQA. Full text still not accessed.
+- Thiel et al. 2002 (full text read): noise biases DET severalfold; proposes a threshold of
+  at least 5 noise SDs, which nearly restores DET in their examples (3,000-5,000 points).
+  They do not compare models. **We tested the remedy** (`threshold_check.json`): it lifts mean
+  DET of the 1%-noise reference from 0.60 to 0.89 and correctly rejects the 5%-noise
+  generator, but mixed species (0.57) still beat the perfect clean simulator (0.73). At
+  10 SD: 0.24 against 0.44. Matched noise scores 0.02-0.03 throughout.
 
 What remains ours, as far as these searches show: measuring how large the misranking is
 for recurrence statistics, tracing our own apparent "defect" across six architectures to
@@ -83,5 +89,5 @@ it, and showing that the clean reference fixes that error while hiding over-smoo
 
 One system family, 65 points, simulated data, one noise law. Adding the simulator's
 own noise to model output is an oracle diagnostic, not a learned result. That noise
-affects RQA is established (Thiel et al. 2002); the contribution is the consequence
+affects RQA, and a threshold remedy, are established (Thiel et al. 2002); the contribution is the consequence
 for judging generative models. The literature search is targeted, not systematic.
