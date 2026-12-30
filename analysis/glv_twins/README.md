@@ -22,3 +22,27 @@ Limits: x* is treated as known, the error in the integral is ignored (so real ex
 one prior, and only twins that are feasible and stable are kept (20% of draws at S=12). **At S=25 the
 approximation fails:** 2% of draws are valid and their curves do not match, so nothing is claimed there.
 The S=25 systems also come from a sampler that had not converged.
+
+## Central claim: predictable without being identifiable
+
+Two GLV laws (r, A) and (r + e, A + D) agree on an observed run iff e + D x(t) = 0 along it. Hence **all laws
+consistent with the data agree on a new run iff, for every species present, its states (1, x) lie in the
+span of the observed states of runs containing that species.** With noise, membership becomes a leverage.
+
+`predictability.py` (own predicted run only, never the truth; 58-60 systems per row, 24 new runs each).
+Rank correlation with the real error, and median error in the safest / riskiest quarter:
+
+| Species, runs seen | sensitivity score | nearest tested start | safest | riskiest |
+|---|---|---|---|---|
+| 5, 1 | 0.80 | 0.46 | 0.06 | 0.46 |
+| 7, 1 | 0.67 | 0.41 | 0.11 | 0.92 |
+| 12, 1 | 0.57 | 0.22 | 0.42 | 1.80 |
+| 12, 2 | 0.57 | 0.30 | 0.15 | 0.86 |
+
+`../community_icl/predictability_real.py` (dev half, gLV fit with shared limit, constant fixed beforehand):
+with predicted size removed the correlation is only 0.24, 0.18, 0.16, 0.13 at 10, 25, 50, 100 tested
+communities, positive in every split; nearest tested mix gives 0.00-0.03. **Real but weak.**
+
+Closest prior work (search summaries only): "informativity for prediction" in linear control theory
+(arXiv 2604.11726) has the same logic for linear, noise-free systems; gLV structural identifiability
+(PMC8292772, PMC12680342). To check: work that uses steady-state samples to map gLV networks.
