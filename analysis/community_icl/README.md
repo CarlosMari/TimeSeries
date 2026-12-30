@@ -33,6 +33,13 @@ picked per size on these same splits, which favors gLV):
 Splits overlap, so 8/8 is not eight independent wins. The gLV fit is our own implementation with
 one start per fit. The test half is unopened.
 
+**Controls (dev, same 8 splits).** Adding the shared limit to the gLV fit (`glv_baseline.py --limit`)
+gives 0.21, 0.63, 0.70, 0.74, 0.76, 0.78 at 0, 10, 25, 50, 100, 200 (best penalty per size), so the missing
+term explains part of the in-context model's lead but not all of it. `fixed_prior.py` runs the
+refinement of `glv_encoder.py` without any network; it is the bar that the trained encoder must clear.
+
+**Training-world ablation** (one seed each): without the shared limit the final R2 is -0.79, 0.61, 0.70, 0.73, 0.75, 0.76.
+
 **Still missing.** A fully trained model; the published LSTM as a baseline; reading
 "A foundation model for microbial growth dynamics" (bioRxiv 2025.12.01.691707), a possible overlap.
 
