@@ -257,3 +257,7 @@ The paired simulator/dataset builder and diagnostic controls support that work.
 Keep model fitting and large dataset generation on hold. Send the control-pilot
 record, proposed contract, and claim boundaries to the advisors; do not launch a
 retraining queue merely to seek prettier latent ordering.
+
+**December 2026 update:** [docs/PAPER_ASSESSMENT.md](docs/PAPER_ASSESSMENT.md)
+breaks this task into the CPU experiments E1–E5 and a draft outline. Run the
+simulator-rejection baseline (E1) first, because it decides the paper's framing.

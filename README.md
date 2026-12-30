@@ -20,6 +20,8 @@ The GPU is reserved for other work; no training is scheduled.
 
 - [PROJECT.md](PROJECT.md): current scope and evidence status.
 - [PLAN.md](PLAN.md): bounded next steps and publication decision gate.
+- [docs/PAPER_ASSESSMENT.md](docs/PAPER_ASSESSMENT.md): December 2026 paper-readiness
+  verdict, prioritized missing experiments, and draft outline.
 - [docs/SCIENTIFIC_AUDIT.md](docs/SCIENTIFIC_AUDIT.md): concrete scientific blockers.
 - [docs/LATENT_CONTROL_PILOT.md](docs/LATENT_CONTROL_PILOT.md): CPU-only retry of the
   original controlled-generation objective, with results and limitations.
@@ -41,6 +43,11 @@ python3 scripts/run_legacy.py --list
 python3 scripts/catalog_artifacts.py --output results/manifest.json
 python3 scripts/catalog_artifacts.py --output results/manifest.json --check
 ```
+
+The `--check` command reports `Stale manifest` in a clean clone or worktree,
+because the committed manifest lists local datasets and checkpoints that git does
+not track. That is expected. It is a real failure only in the checkout where the
+manifest was generated.
 
 To include tiny scientific fixture tests using the numerical environment, with
 CUDA hidden and CPU threads capped:
