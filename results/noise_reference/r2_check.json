@@ -1,0 +1,82 @@
+{
+ "simulator_clean": {
+  "n": 2000,
+  "R2_median": 0.9995790554546742,
+  "R2_mean": 0.9991629326373392,
+  "share_R2_above_0.9": 1.0,
+  "fit_feasible": 0.983,
+  "fit_feasible_and_stable": 0.977,
+  "resim_within_0.02": 0.994,
+  "contains_exact_zeros": 0.0
+ },
+ "simulator_1pct_noise": {
+  "n": 2000,
+  "R2_median": 0.9911566951381114,
+  "R2_mean": 0.9881796000730505,
+  "share_R2_above_0.9": 0.998,
+  "fit_feasible": 0.948,
+  "fit_feasible_and_stable": 0.777,
+  "resim_within_0.02": 0.9495,
+  "contains_exact_zeros": 0.0
+ },
+ "simulator_5pct_noise": {
+  "n": 2000,
+  "R2_median": 0.8679706195773416,
+  "R2_mean": 0.8501694586611449,
+  "share_R2_above_0.9": 0.274,
+  "fit_feasible": 0.9075,
+  "fit_feasible_and_stable": 0.4205,
+  "resim_within_0.02": 0.229,
+  "contains_exact_zeros": 0.0
+ },
+ "oversmoothed": {
+  "n": 2000,
+  "R2_median": 0.9948396788934004,
+  "R2_mean": 0.99318488902135,
+  "share_R2_above_0.9": 1.0,
+  "fit_feasible": 0.9285,
+  "fit_feasible_and_stable": 0.504,
+  "resim_within_0.02": 0.635,
+  "contains_exact_zeros": 0.0
+ },
+ "mixed_species": {
+  "n": 2000,
+  "R2_median": 0.9412671891731337,
+  "R2_mean": 0.929573729330996,
+  "share_R2_above_0.9": 0.769,
+  "fit_feasible": 0.815,
+  "fit_feasible_and_stable": 0.2915,
+  "resim_within_0.02": 0.234,
+  "contains_exact_zeros": 0.0
+ },
+ "nr_lstm_sigma0_seed42": {
+  "n": 2000,
+  "R2_median": 0.8860143833001444,
+  "R2_mean": 0.8486684732483948,
+  "share_R2_above_0.9": 0.458,
+  "fit_feasible": 0.4425,
+  "fit_feasible_and_stable": 0.103,
+  "resim_within_0.02": 0.3385,
+  "contains_exact_zeros": 0.8965
+ },
+ "nr_lstm_sigma0.01_seed42": {
+  "n": 2000,
+  "R2_median": 0.8995783412687492,
+  "R2_mean": 0.8622723320904984,
+  "share_R2_above_0.9": 0.499,
+  "fit_feasible": 0.506,
+  "fit_feasible_and_stable": 0.1265,
+  "resim_within_0.02": 0.429,
+  "contains_exact_zeros": 0.916
+ },
+ "original_peak_sorted_vae": {
+  "n": 2000,
+  "R2_median": 0.9854553349319829,
+  "R2_mean": 0.9588056404078572,
+  "share_R2_above_0.9": 0.855,
+  "fit_feasible": 0.911,
+  "fit_feasible_and_stable": 0.442,
+  "resim_within_0.02": 0.719,
+  "contains_exact_zeros": 0.238
+ }
+}

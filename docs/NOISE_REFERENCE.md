@@ -67,6 +67,24 @@ Noise transfer 0.04 +/- 0.01 (standard error). GLV residual 0.0102, and only 43%
 re-simulate within 0.02, below the over-smoothed control (64%). So the first two
 criteria are not triggered but the third is: "noise-free but not dynamically faithful".
 
+## Is a high derivative-regression R2 enough? (`r2_check.py`)
+
+The test in `archive/notebooks/data_test.ipynb`: regress d log x_i/dt on all species.
+
+| Curves (2,000 each) | Median R2 | Re-simulates within 0.02 | Fit feasible and stable |
+|---|---|---|---|
+| Simulator, clean | 1.000 | 99% | 98% |
+| Simulator, 1% noise | 0.991 | 95% | 78% |
+| Wrong: over-smoothed | 0.995 | 64% | 50% |
+| Wrong: mixed species | 0.941 | 23% | 29% |
+| Original peak-sorted VAE | 0.985 | 72% | 44% |
+| Corrected VAE, 0 noise, seed 42 | 0.886 | 34% | 10% |
+| Corrected VAE, 1% noise, seed 42 | 0.900 | 43% | 13% |
+
+A high R2 does not certify GLV dynamics: wrong curves reach 0.94-0.995. The corrected models
+contain exact zeros in about 90% of samples (24% for the original; none in GLV), which the log
+penalizes; how much of their failure this explains is not yet tested.
+
 ## Closest prior work
 
 - Capobianco et al. 2026 (arXiv:2606.24873) already state that a reconstruction can be
