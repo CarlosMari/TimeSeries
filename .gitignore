@@ -173,3 +173,4 @@ paper/*.pdf
 paper/*.out
 
 !/results/community_icl/
+!/results/glv_twins/
