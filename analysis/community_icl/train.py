@@ -14,7 +14,7 @@ from real import evaluate, r2
 
 ap = argparse.ArgumentParser(); ap.add_argument("--minutes", type=float, default=30); ap.add_argument("--name", default="proto")
 ap.add_argument("--d", type=int, default=128); ap.add_argument("--layers", type=int, default=6); ap.add_argument("--batch", type=int, default=12)
-ap.add_argument("--target", type=int, default=999); ap.add_argument("--hot", type=int, default=88); ap.add_argument("--cool", type=int, default=78); a = ap.parse_args()
+ap.add_argument("--world", default="full"); ap.add_argument("--target", type=int, default=999); ap.add_argument("--hot", type=int, default=88); ap.add_argument("--cool", type=int, default=78); a = ap.parse_args()
 torch.manual_seed(0); torch.set_float32_matmul_precision("high")
 net, ema = Net(a.d, a.layers).cuda(), Net(a.d, a.layers).cuda(); ema.load_state_dict(net.state_dict())
 opt = torch.optim.AdamW(net.parameters(), lr=3e-4, weight_decay=.01)
@@ -52,7 +52,7 @@ while el < T:
         torch.save({"net": net.state_dict(), "ema": ema.state_dict(), "opt": opt.state_dict(), "el": el, "step": step, "run": run, "ev": ev}, tmp); os.replace(tmp, state)
     for g in opt.param_groups:
         g["lr"] = 3e-4 * min(1, step / 300) * (.5 + .5 * math.cos(math.pi * min(1, el / T)))
-    nc = int(torch.randint(5, 130, (1,))); P, y = batch(a.batch, nc + 24)
+    nc = int(torch.randint(5, 130, (1,))); P, y = batch(a.batch, nc + 24, world=a.world)
     with torch.autocast("cuda", torch.bfloat16):
         l = net(P, y, nc)
     loss = loss_fn(l, y[:, nc:], P[:, nc:])
@@ -68,6 +68,6 @@ while el < T:
         print("  REAL dev R2:", {k: round(sum(v) / len(v), 3) for k, v in res.items()}, flush=True)
         torch.save({"state": ema.state_dict(), "d": a.d, "layers": a.layers, "step": step}, out / f"{a.name}.pth")
 with torch.no_grad(), torch.autocast("cuda", torch.bfloat16):
-    P, y = batch(24, 125); h = mean(ema(P, y, 101)); print("SIM R2, 101 in context:", round(float(r2(h, y[:, 101:], P[:, 101:])), 3))
+    P, y = batch(24, 125, world=a.world); h = mean(ema(P, y, 101)); print("SIM R2, 101 in context:", round(float(r2(h, y[:, 101:], P[:, 101:])), 3))
 res = evaluate(ema); print("FINAL REAL dev R2:", {k: round(sum(v) / len(v), 3) for k, v in res.items()})
 torch.save({"state": ema.state_dict(), "d": a.d, "layers": a.layers, "step": step}, out / f"{a.name}.pth")

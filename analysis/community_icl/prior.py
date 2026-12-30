@@ -14,7 +14,7 @@ def u(shape, lo, hi, dev):
 
 
 @torch.no_grad()
-def pools(B, dev="cuda"):
+def pools(B, dev="cuda", world="full"):
     r = (u((B, 1), -1.6, -.4, dev) + u((B, 1), .2, .7, dev) * torch.randn(B, S, device=dev)).exp().clamp(.02, 2.)
     K = (u((B, 1), -1.4, -.2, dev) + u((B, 1), .3, .9, dev) * torch.randn(B, S, device=dev)).exp().clamp(.01, 3.)
     mean, sd = u((B, 1, 1), 0., 1.2, dev), u((B, 1, 1), .1, 1., dev)
@@ -25,6 +25,15 @@ def pools(B, dev="cuda"):
     c = c.clamp(-1.5, 4.)
     c.diagonal(dim1=1, dim2=2).fill_(1.)
     shared = u((B, 1), .5, 3., dev)  # total biomass a medium can support
+    # ablations: worlds with one ingredient removed
+    if world == "no_limit":
+        shared = shared * 1e6  # pure gLV
+    elif world == "no_interactions":
+        c = torch.eye(S, device=dev).expand(B, S, S).clone()  # only the shared limit couples species
+    elif world == "same_competition":
+        c = mean.clamp(min=0).expand(B, S, S).clone(); c.diagonal(dim1=1, dim2=2).fill_(1.)  # nobody is special
+    elif world != "full":
+        raise ValueError(world)
     return r, K, c, shared
 
 
@@ -55,8 +64,8 @@ def subsets(B, E, dev="cuda"):
 
 
 @torch.no_grad()
-def batch(B, E, dev="cuda"):
-    par = pools(B, dev)
+def batch(B, E, dev="cuda", world="full"):
+    par = pools(B, dev, world)
     P = subsets(B, E, dev)
     # sometimes the first S experiments are the monocultures, as labs usually do
     mono = torch.rand(B, device=dev) < .7
