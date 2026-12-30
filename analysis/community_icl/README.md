@@ -16,8 +16,12 @@ until the model and baselines are final.** The replicate agreement in the relate
 | Species mean / richness | -1.12 | 0.35 | 0.48 | 0.52 | 0.55 | 0.57 |
 | Gaussian process | -7.32 | 0.00 | 0.48 | 0.64 | 0.72 | 0.77 |
 | Pooled extra trees | -4.43 | 0.38 | 0.58 | 0.66 | 0.72 | 0.77 |
+| **gLV fit, penalty 2** (4 splits) | -0.34 | **0.57** | **0.69** | **0.73** | 0.74 | 0.77 |
+| gLV fit, penalty 5 (4 splits) | -0.04 | 0.55 | 0.67 | 0.73 | **0.76** | **0.78** |
 
-**Still missing.** Any trained result; a gLV fit and the published LSTM as baselines; reading
+The gLV fit is the method to beat. Penalties 0.1-30 were tried on the same dev splits.
+
+**Still missing.** A fully trained model; the published LSTM as a baseline; reading
 "A foundation model for microbial growth dynamics" (bioRxiv 2025.12.01.691707), a possible overlap.
 
 **Run.** `python train.py --minutes 40 --name proto1` (resumes after a crash, pauses when hot).
