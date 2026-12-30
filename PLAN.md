@@ -11,8 +11,11 @@ and deadlines are not checked yet. Previous plan: [archive/docs/PLAN_2026-10.md]
 - [ ] Nine corrected training runs (`analysis/noise_reference/run_training.sh`).
 - [ ] `analysis/noise_reference/evaluate.py`; compare with the criteria written in
       [docs/NOISE_REFERENCE.md](docs/NOISE_REFERENCE.md) before the results existed.
-- [ ] Three figures: DET against noise; generators against both references; trained models.
-- [ ] Literature review: RQA under noise, evaluation of time-series generators, denoising
+- [x] Figures 1 and 2 (`analysis/noise_reference/figures.py`): DET against noise; generators
+      against both references.
+- [ ] Figure 3: trained models. The script draws it once all nine runs are evaluated.
+- [ ] Read Thiel et al. 2002 in full (needs library access) and settle the novelty wording.
+- [ ] Literature review (first pass recorded in docs/NOISE_REFERENCE.md): RQA under noise, evaluation of time-series generators, denoising
       in VAEs. Verify every cited entry in `REFERENCES.md` at its source.
 - [ ] Advisor checkpoint: claim, evidence table, abstract, author order, affiliation.
 - [ ] Draft, then license, data and checkpoint release.

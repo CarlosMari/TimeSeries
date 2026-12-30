@@ -60,9 +60,28 @@ What would count against the claim, fixed before seeing any trained result:
 - GLV refit and re-simulation are no better than for over-smoothed curves. The
   supported statement is then "noise-free but not dynamically faithful".
 
+**Interim, one of nine runs (1% noise, seed 42).** Do not cite until all nine are in.
+DET 0.989; KS 0.09 against clean and 0.91 against its own noisy training distribution.
+Noise transfer 0.04 +/- 0.01 (standard error). GLV residual 0.0102, and only 43% of samples
+re-simulate within 0.02, below the over-smoothed control (64%). So the first two
+criteria are not triggered but the third is: "noise-free but not dynamically faithful".
+
+## Closest prior work
+
+- Capobianco et al. 2026 (arXiv:2606.24873) already state that a reconstruction can be
+  judged more "adequate" than the original system. Their cause is atypical target
+  trials, not observation noise, so we cannot claim that general effect as new.
+- Ko et al. 2026 (arXiv:2605.14405) train on noisy data and deliberately evaluate on the
+  noiseless test set. Using a clean reference is existing good practice, not our idea.
+- Thiel et al. 2002: noise affects RQA. Full text still not accessed.
+
+What remains ours, as far as these searches show: measuring how large the misranking is
+for recurrence statistics, tracing our own apparent "defect" across six architectures to
+it, and showing that the clean reference fixes that error while hiding over-smoothing.
+
 ## Limits
 
 One system family, 65 points, simulated data, one noise law. Adding the simulator's
 own noise to model output is an oracle diagnostic, not a learned result. That noise
 affects RQA is established (Thiel et al. 2002); the contribution is the consequence
-for judging generative models. No systematic literature review has been done.
+for judging generative models. The literature search is targeted, not systematic.

@@ -91,6 +91,9 @@ Living document. Each entry: bibtex-able key, full reference, **what we cite it 
 
 - **Thiel et al. 2002** — Thiel, M., Romano, M.C., Kurths, J., Meucci, R., Allaria, E., Arecchi, F.T. "Influence of observational noise on the recurrence quantification analysis." *Physica D* 171(3):138–152 (2002). doi:10.1016/S0167-2789(02)00586-9. — **closest prior work for the current paper**: RQA is sensitive to observational noise. Citation record and abstract seen 2026-12-30; full text still to be read.
 
+- **Capobianco et al. 2026** — Capobianco, G., Chialva, U., Rotstein, H.G. "Data-Based Dynamical Systems Reconstruction: An Adequacy/Reliability Test." arXiv:2606.24873 (2026). — a reconstruction can score as more adequate than the original system, because of atypical target trials. Relevant passages checked in the PDF 2026-12-30.
+- **Ko et al. 2026** — Ko, J.-H., Giraldo, A., Lee, D.-S. "Watch your neighbors: Training statistically accurate chaotic systems with local phase space information." arXiv:2605.14405 (2026). — trains on noisy data, evaluates on the noiseless test set (Appendix D, checked in the PDF 2026-12-30).
+
 ### Lens 3 — Largest Lyapunov exponent
 - **Rosenstein et al. 1993** — Rosenstein, M.T., Collins, J.J., De Luca, C.J. "A practical method for calculating largest Lyapunov exponents from small data sets." *Physica D* 65(1-2):117–134 (1993). — **the Rosenstein algorithm we implement.**
 - **Wolf et al. 1985** — Wolf, A., Swift, J.B., Swinney, H.L., Vastano, J.A. "Determining Lyapunov exponents from a time series." *Physica D* 16(3):285–317 (1985). — alternative; cite as the historical predecessor we don't use due to short-sequence regime.
