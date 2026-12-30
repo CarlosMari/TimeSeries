@@ -15,7 +15,8 @@ import json
 import numpy as np
 
 DATA = Path("/mnt/storage/shared/TimeSeries/glv_generator"); OUT = Path(__file__).resolve().parents[2] / "results/glv_twins"
-H, STEPS, EVERY, SIG = .02, 750, 25, .05  # 15 time units, 30 samples, 5% error
+H, STEPS, EVERY, SIG = .0125, 1200, 40, .05  # 15 time units, 30 samples, 5% error; coarser steps break fast systems
+LOW = -30.  # samples below this are numerically extinct (clipped at -40) and carry no information
 
 
 def run(r, A, x0):
@@ -42,9 +43,10 @@ def one(a):
     S, i, r, A, x0, new = a
     rng = np.random.default_rng([S, i]); K = 40; x = np.linalg.solve(A, -r)
     U, I = run(r[None], A[None], x0[None]); t = H * EVERY * np.arange(1, U.shape[1] + 1)
-    W = I[0] - t[:, None] * x; G = W.T @ W / SIG ** 2
+    W = I[0] - t[:, None] * x
     B, seen = np.zeros((K, S, S)), []
     for j in range(S):
+        w = W[U[0, :, j] > LOW]; G = w.T @ w / SIG ** 2
         P = np.ones(S); P[j] = .25; m = np.zeros(S); m[j] = -2.
         C = np.linalg.inv(G + np.diag(P)); seen.append(np.trace(C @ G))
         B[:, j] = C @ (G @ A[j] + P * m) + rng.normal(size=(K, S)) @ np.linalg.cholesky((C + C.T) / 2).T
@@ -68,7 +70,7 @@ if __name__ == "__main__":
         with np.load(DATA / f"{'slice' if S > 12 else 'valid'}_S{S}.npz") as z:
             r, A = z["r"][:N].astype(float), z["A"][:N].astype(float); x0 = z["x0"][:N].astype(float) if "x0" in z.files else rng.exponential(.1, r.shape)
         jobs += [(S, i, r[i], A[i], x0[i], rng.exponential(.1, S)) for i in range(len(r))]
-    with Pool(12) as p:
+    with Pool(10) as p:
         R = np.array(p.map(one, jobs, chunksize=4), float)
     OUT.mkdir(parents=True, exist_ok=True); names = ["S", "seen", "valid", "same_curve_rms", "indistinguishable", "new_start_rms", "species_removed_rms", "interaction_corr", "sign_flips", "rank"]
     (OUT / "twins.json").write_text(json.dumps({"columns": names, "rows": np.round(R, 4).tolist()}))

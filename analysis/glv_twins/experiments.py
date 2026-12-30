@@ -8,7 +8,7 @@ as known. Test: 10 random communities of the same species that were not among th
 import json, sys
 from multiprocessing import Pool
 import numpy as np
-from twins import DATA, EVERY, H, OUT, SIG, STEPS, rms, run
+from twins import DATA, EVERY, H, LOW, OUT, SIG, STEPS, rms, run
 
 T = H * EVERY * np.arange(1, STEPS // EVERY + 1); KS = (1, 2, 4, 8, 16)
 
@@ -30,11 +30,11 @@ def one(a):
         if kind == "dropouts":
             s0[1:] *= np.stack([subset(rng, S) for _ in range(len(s0) - 1)])
         U, I = many(s0); W = I - T[None, :, None] * x
-        W[(U.max((1, 2)) >= 5.9)] = 0.  # discard runs that blow up
+        W[(U.max((1, 2)) >= np.log(30))] = 0.  # discard explosive runs
         for k in KS:
             B, seen = np.zeros((K, S, S)), []
             for j in range(S):
-                w = W[:k][s0[:k, j] > 0].reshape(-1, S); G = w.T @ w / SIG ** 2; P = np.ones(S); P[j] = .25; m = np.zeros(S); m[j] = -2.
+                w = W[:k][(U[:k, :, j] > LOW) & (s0[:k, j] > 0)[:, None]]; G = w.T @ w / SIG ** 2; P = np.ones(S); P[j] = .25; m = np.zeros(S); m[j] = -2.
                 C = np.linalg.inv(G + np.diag(P)); C = (C + C.T) / 2; seen.append(np.trace(C @ G))
                 B[:, j] = C @ (G @ A[j] + P * m) + rng.normal(size=(K, S)) @ np.linalg.cholesky(C).T
             q = -B @ x; ok = (q > 0).all(1) & (np.diagonal(B, axis1=1, axis2=2) < 0).all(1) & (np.linalg.eigvals(x[:, None] * B).real.max(1) < 0)
@@ -53,7 +53,7 @@ if __name__ == "__main__":
     for S in (3, 5, 7, 10, 12):
         with np.load(DATA / f"valid_S{S}.npz") as z:
             jobs += [(S, i, *(z[k][i].astype(float) for k in ("r", "A", "x0"))) for i in range(N)]
-    with Pool(12) as p:
+    with Pool(10) as p:
         R = np.array([v for o in p.imap_unordered(one, jobs) for v in o], float)
     OUT.mkdir(parents=True, exist_ok=True); (OUT / "experiments.json").write_text(json.dumps({"columns": ["S", "dropouts", "experiments", "seen_share", "new_community_rms", "interaction_corr"], "rows": np.round(R, 4).tolist()}))
     for S in np.unique(R[:, 0]):

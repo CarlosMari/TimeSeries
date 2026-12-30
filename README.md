@@ -13,7 +13,8 @@ Older results under `results/legacy/` are historical, not a validated benchmark.
 
 - [PROJECT.md](PROJECT.md): current scope and evidence status.
 - [PLAN.md](PLAN.md): what is left before submission.
-- [docs/NOISE_REFERENCE.md](docs/NOISE_REFERENCE.md): the current study.
+- [analysis/glv_twins/README.md](analysis/glv_twins/README.md): the main study.
+- [docs/NOISE_REFERENCE.md](docs/NOISE_REFERENCE.md): the noisy-reference study (fallback paper).
 - [docs/SCIENTIFIC_AUDIT.md](docs/SCIENTIFIC_AUDIT.md): concrete scientific blockers.
 - [docs/LATENT_CONTROL_PILOT.md](docs/LATENT_CONTROL_PILOT.md): CPU-only retry of the
   original controlled-generation objective, with results and limitations.
@@ -54,13 +55,16 @@ can suggest provenance but cannot prove it.
 | `train_*.py` | Existing training entry points; CUDA required by current configuration |
 | `src/models/`, `src/utils/` | Model implementations and shared configuration |
 | `data_generation/` | Simulator and preprocessing; ID/OOD differences remain under audit |
-| `analysis/noise_reference/` | **Current study**: dataset, training, controls, evaluation |
+| `analysis/glv_twins/` | **Main study**: same behavior, different interactions |
+| `analysis/community_icl/` | Prediction of real gut communities |
+| `analysis/glv_generator/`, `analysis/glv_inference/` | Supporting experiments |
+| `analysis/noise_reference/` | Noisy-reference study: dataset, training, controls, evaluation |
 | `analysis/` (other files) | Earlier evaluation and figure code |
 | `scripts/` | Maintenance tools and historical training queues |
 | `configs/` | Proposed controlled-study contract; not an executable training schedule |
 | `tests/` | Lightweight automated tests plus separately named legacy checks |
 | `results/` | Artifact catalog and result-family documentation |
-| `results/noise_reference/` | **Current study** metrics |
+| `results/glv_twins/`, `results/community_icl/`, `results/noise_reference/` | Metrics per study |
 | `results/legacy/` | Historical metrics and generated summaries; active legacy scripts use these paths |
 | `data/`, `model_ckpts/` | Local datasets and checkpoints; not supplied by a clean clone |
 | `archive/` | Preserved historical documentation, exploratory scripts, notebooks, all earlier figures, and paper fragments |

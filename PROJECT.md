@@ -1,5 +1,10 @@
 # Project status
 
+> **Main study since 2026-12-30:** what experiments can and cannot reveal about GLV communities. See
+> [PLAN.md](PLAN.md), [analysis/glv_twins/README.md](analysis/glv_twins/README.md) and
+> [analysis/community_icl/README.md](analysis/community_icl/README.md). The rest of this page describes the
+> noisy-reference paper, now the fallback.
+
 **December 2026.** Entry point for the current science. Earlier status pages:
 [October 2026](archive/docs/PROJECT_2026-10.md), [May 2026](archive/docs/PROJECT_2026-05.md).
 
