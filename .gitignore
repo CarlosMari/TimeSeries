@@ -167,3 +167,7 @@ data/PARAM_RECOVERY_MATCHED.pkl
 data/controlled/*.npz
 # Old figures: the ones git already tracked stay tracked, the rest are local only
 archive/figures/
+
+# Paper build products
+paper/*.pdf
+paper/*.out

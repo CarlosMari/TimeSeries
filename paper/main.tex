@@ -1,0 +1,134 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,graphicx,booktabs,xcolor}
+\usepackage[numbers]{natbib}
+\graphicspath{{../results/noise_reference/}}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\title{Noisy reference data can misrank generative models of dynamical systems}
+\author{Carlos Mar\'i \and \todo{co-authors, order, affiliation}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Generative models of dynamical systems are often judged by comparing statistics of their
+samples with those of reference data. Reference data usually contain measurement noise,
+while many models output smooth, noise-free curves. We test what this mismatch does to the
+verdict, using simulated Lotka--Volterra communities for which the clean truth is known.
+With 1\% noise in the reference, recurrence determinism (DET) ranks a perfect noise-free
+simulator below two deliberately wrong generators. The same mismatch accounts for an
+apparent defect that we had seen in 17 trained variational autoencoders. A clean reference
+removes this error but not the problem: over-smoothed curves then score as well as the
+perfect simulator, although only 64\% of them are consistent with the governing equations,
+against 99\% for the simulator. \todo{one sentence on the nine trained models.} We recommend
+matching the noise of samples and reference, and testing the equations separately.
+\end{abstract}
+
+\section{Introduction}
+A generative model of a dynamical system should reproduce its dynamics, not only its
+marginal distributions. Recurrence quantification analysis (RQA)~\cite{marwan2007} is one way
+to check this: its determinism measure, DET, is the share of recurrent points that lie on
+diagonal lines, and is compared between generated and reference trajectories.
+
+RQA is known to be sensitive to observation noise~\cite{thiel2002}. We ask what follows for
+model evaluation. A variational autoencoder (VAE)~\cite{kingma2014} that outputs its decoder
+mean produces curves without observation noise. If the reference is noisy, a difference in DET
+may reflect the missing noise and not wrong dynamics.
+
+Related work has noted parts of this problem. A reconstruction can be judged more adequate than
+the original system when the target trials are atypical~\cite{capobianco2026}, and some studies
+train on noisy data but evaluate on noise-free data~\cite{ko2026}. We contribute (i) a
+controlled measurement of how observation noise misranks generators under DET, (ii) a case in
+which it explains an apparent defect shared by six architectures, and (iii) evidence that a
+clean reference alone is not enough.
+
+\section{Methods}
+\paragraph{Data.} We simulate seven-species generalized Lotka--Volterra systems,
+$\dot x_i = x_i\,(r_i + \sum_j A_{ij}x_j)$, at 65 equally spaced times on $[0,20]$. Growth rates
+are exponential with mean 2, off-diagonal interactions are standard normal, $-A_{ii}$ is
+exponential with mean 2, and initial abundances are exponential with mean 0.1. We require a
+positive, stable equilibrium. We keep trajectories in which every species peaks between 0.1 and
+3 and at least three species peak above 1.2 times their final level. This leaves 121{,}311
+systems (97{,}254 training, 12{,}080 validation, 11{,}977 test). Selection uses clean
+trajectories only. Noise is then applied as independent, mean-one lognormal factors with
+log-standard deviation $\sigma$; ``1\% noise'' means $\sigma=0.01$. Every noise level
+therefore uses the same systems.
+
+\paragraph{Statistics.} DET is computed on the species mean with embedding dimension 3, delay 2,
+minimum line length 2 and a threshold chosen per trajectory for a recurrence rate of 0.1. We
+compare DET distributions by the Kolmogorov--Smirnov (KS) distance. To test the dynamics
+directly, we fit $r$, $A$ and the initial state to each trajectory by least squares on the
+integrated equations, simulate the fitted system, and count the trajectory as
+\emph{consistent} if the root-mean-square error is below 0.02 of the family maximum. Failed
+simulations count as inconsistent.
+
+\paragraph{Control generators.} We compare 2{,}000 test systems with five generators whose quality
+is known: the simulator on 2{,}000 other systems, clean and with 1\% noise; the simulator with
+5\% noise; clean curves smoothed with a Gaussian filter (standard deviation of two time steps);
+and families whose species are drawn from different systems, which breaks their interactions.
+
+\paragraph{Trained models.} We rescore 17 existing checkpoints from six VAE families (three LSTM
+variants, latent ODE, transformer, KAN), trained earlier on 1\%-noise data. Their
+species-scale output has a known error, so we also compute DET on unit-peak curves, which that output
+does not affect. We then train nine corrected LSTM-VAEs (30 latent dimensions,
+$2\times256$ units, 500 epochs): three seeds at each of 0, 1\% and 5\% noise. Samples are
+decoder means. Before seeing any trained result, we fixed three outcomes that would count
+against our interpretation: DET that follows the training noise, substantial copying of the
+noise in reconstructions, and equation consistency no better than that of over-smoothed curves.
+
+\section{Results}
+\paragraph{Small noise changes DET strongly.} Mean DET falls from 0.99 without noise to 0.61 at
+1\% noise (Figure~\ref{fig:noise}). It falls in all nine RQA settings we tried, but by very different
+amounts: with delay 1 it falls only from 0.97 to 0.87.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.5\linewidth]{fig1_det_vs_noise.pdf}
+\caption{Mean DET of the same 400 systems at increasing observation noise. Blue: default
+settings. Gray: eight variations of embedding, threshold and minimum line length.}
+\label{fig:noise}\end{figure}
+
+\paragraph{A noisy reference misranks known generators.} Against a 1\%-noise reference, the
+perfect clean simulator has a KS distance of 0.88 (Figure~\ref{fig:gen}). Mixed-species families
+(0.84) and the simulator with five times too much noise (0.38) both score better, although
+both are wrong. With matched noise, the perfect simulator scores 0.03.
+
+\paragraph{A clean reference hides over-smoothing.} Against the clean reference, the perfect
+simulator and the over-smoothed curves both score 0.02. The equation check separates them: 99\%
+and 64\% are consistent. It also flags the mixed-species families (23\%).
+
+\begin{figure}[t]\centering
+\includegraphics[width=.72\linewidth]{fig2_generators.pdf}
+\caption{DET distance of five generators of known quality from a clean and a 1\%-noise
+reference (2{,}000 trajectories per group).}
+\label{fig:gen}\end{figure}
+
+\paragraph{Existing models.} All 17 checkpoints have mean DET between 0.985 and 0.990, close to
+0.987 for clean data. Their KS distance is 0.87--0.92 from 1\%-noise data and 0.04--0.13 from
+clean data; on unit-peak curves the ranges are 0.84--0.91 and 0.03--0.11. We had
+earlier read the first comparison as a shared failure to learn the dynamics. It is what a
+noise-free generator would give, right or wrong.
+
+\paragraph{Corrected models.} \todo{Figure 3 and one paragraph when all nine runs are
+evaluated: DET, noise copied, equation consistency, each against the three outcomes fixed in
+advance.}
+
+\section{Discussion}
+A DET gap between smooth samples and noisy data does not show that a model has the wrong dynamics,
+and a DET match with clean data does not show that it has the right ones. We suggest three steps:
+(1) give samples and reference the same noise, or use a clean reference where one exists;
+(2) include a perfect and a deliberately wrong generator as controls; and
+(3) test the governing equations, or another property that smoothing changes, separately.
+
+\paragraph{Limitations.} We study one family of systems, short simulated series and one noise
+law. Matching noise requires knowing or estimating it, which is harder for real data. The equation
+check needs a known model form, and it also degrades with noise: only 20\% of correct
+trajectories pass it at 5\% noise.
+
+\paragraph{Reproducibility.} Data are rebuilt from fixed seeds, and all numbers and figures come from
+versioned scripts. \todo{repository link and license.}
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{document}
